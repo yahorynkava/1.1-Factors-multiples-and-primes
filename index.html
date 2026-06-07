@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 1: Integers - Getting Started Quiz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20242a;
+      --muted: #697381;
+      --line: #d9e1e8;
+      --paper: #ffffff;
+      --soft: #f4f7f9;
+      --teal: #168192;
+      --teal-dark: #0f6170;
+      --coral: #e84f45;
+      --amber: #f4a72c;
+      --green: #24865a;
+      --red: #bb3b34;
+      --shadow: 0 18px 45px rgba(24, 39, 57, .13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(22, 129, 146, .08) 1px, transparent 1px),
+        linear-gradient(rgba(22, 129, 146, .08) 1px, transparent 1px),
+        #eef3f6;
+      background-size: 34px 34px;
+    }
+
+    .shell {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--coral);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--teal-dark);
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .score-pill {
+      min-width: 178px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .86);
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(24, 39, 57, .08);
+    }
+
+    .score-pill strong {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .score-pill span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quiz-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .quiz-tab {
+      min-height: 52px;
+      padding: 10px 14px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .9);
+      color: var(--teal-dark);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .quiz-tab span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .quiz-tab.active {
+      border-color: var(--teal);
+      background: #e8f4f6;
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .progress-text {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #dfe8ed;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--teal);
+      transition: width .25s ease;
+    }
+
+    .reset {
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--teal-dark);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quiz {
+      padding: 22px;
+    }
+
+    .question-card {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .number-tile {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .question h2 {
+      margin: 0 0 8px;
+      color: var(--teal-dark);
+      font-size: 20px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .question p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .answer {
+      min-height: 58px;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+
+    .answer:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .answer.correct {
+      border-color: var(--green);
+      background: #eaf6ef;
+      color: #12583b;
+    }
+
+    .answer.wrong {
+      border-color: var(--red);
+      background: #fff0ef;
+      color: #892b26;
+    }
+
+    .answer:disabled {
+      cursor: default;
+      transform: none;
+    }
+
+    .feedback {
+      min-height: 54px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #fff7e8;
+      color: #70470b;
+      font-weight: 700;
+      line-height: 1.45;
+      visibility: hidden;
+    }
+
+    .feedback.show {
+      visibility: visible;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .next {
+      min-height: 46px;
+      min-width: 132px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--coral);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .next:disabled {
+      background: #cbd4db;
+      cursor: default;
+    }
+
+    .result {
+      display: none;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result h2 {
+      margin: 0 0 10px;
+      color: var(--teal-dark);
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 0;
+    }
+
+    .result p {
+      margin: 0 auto 18px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .result-score {
+      display: inline-grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      margin-bottom: 18px;
+      border: 10px solid #dcebef;
+      border-radius: 50%;
+      color: var(--teal-dark);
+      font-size: 34px;
+      font-weight: 950;
+    }
+
+    .worksheet {
+      display: none;
+      padding: 22px;
+    }
+
+    .worksheet.show {
+      display: block;
+    }
+
+    .worksheet-intro {
+      margin: 0 0 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .math-toolbar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(24, 39, 57, .1);
+    }
+
+    .math-toolbar.visible {
+      display: flex;
+    }
+
+    .math-toolbar-label {
+      margin-right: 4px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .math-key {
+      min-width: 42px;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+      color: var(--teal-dark);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 950;
+      cursor: pointer;
+    }
+
+    .math-key:hover {
+      border-color: var(--teal);
+      background: #e8f4f6;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .task-card {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .task-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 950;
+    }
+
+    .task-card label {
+      display: block;
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.38;
+    }
+
+    .task-card small {
+      display: block;
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .task-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 17px;
+      background: #fbfcfd;
+    }
+
+    .task-input:focus {
+      outline: 3px solid rgba(22, 129, 146, .18);
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    .factor-tree {
+      margin: 12px 0 12px;
+      padding: 14px;
+      border: 1px dashed #b9cbd4;
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .tree-label {
+      margin: 0 0 12px;
+      color: var(--teal-dark);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .tree-level {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 8px 0;
+    }
+
+    .tree-level.branch {
+      position: relative;
+      margin-top: 16px;
+    }
+
+    .tree-node {
+      width: 72px;
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--teal-dark);
+      font: inherit;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .tree-node.root {
+      border-color: var(--teal);
+      background: #e8f4f6;
+    }
+
+    .tree-node.input-node {
+      padding: 0 8px;
+      color: var(--ink);
+    }
+
+    .tree-node.input-node:focus {
+      outline: 3px solid rgba(22, 129, 146, .18);
+      border-color: var(--teal);
+    }
+
+    .tree-symbol {
+      display: grid;
+      place-items: center;
+      min-width: 18px;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .sample-answer {
+      display: none;
+      margin-top: 9px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .worksheet.show-answers .sample-answer {
+      display: block;
+    }
+
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 20px, 980px);
+        padding-top: 18px;
+      }
+
+      header,
+      .topbar,
+      .question-card {
+        grid-template-columns: 1fr;
+      }
+
+      .score-pill {
+        text-align: left;
+      }
+
+      .quiz-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .number-tile {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+      }
+
+      .task-card {
+        grid-template-columns: 1fr;
+      }
+
+      .tree-level {
+        gap: 8px;
+      }
+
+      .tree-node {
+        width: 58px;
+        font-size: 15px;
+      }
+
+      .quiz {
+        padding: 14px;
+      }
+
+      .worksheet {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="kicker">Chapter 1 - Integers</p>
+        <h1 id="quizTitle">Getting Started Quiz</h1>
+      </div>
+      <div class="score-pill" aria-live="polite">
+        <strong id="liveScore">0 / 0</strong>
+        <span>current score</span>
+      </div>
+    </header>
+
+    <div class="quiz-tabs" aria-label="Choose quiz">
+      <button class="quiz-tab active" type="button" data-quiz="start">
+        Getting Started
+        <span>Warm-up questions from the chapter opener</span>
+      </button>
+      <button class="quiz-tab" type="button" data-quiz="practice11">
+        1.1 Practice
+        <span>Similar tasks: factors, primes, HCF and LCM</span>
+      </button>
+    </div>
+
+    <section class="panel" aria-label="Integers quiz">
+      <div class="topbar">
+        <div>
+          <p class="progress-text" id="progressText">Question 1</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <button class="reset" type="button" id="resetButton">Start again</button>
+      </div>
+
+      <div class="quiz" id="quizArea">
+        <div class="question-card">
+          <div class="number-tile" id="questionNumber">1</div>
+          <div class="question">
+            <h2 id="questionText"></h2>
+            <p id="questionHint"></p>
+          </div>
+        </div>
+
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+
+        <div class="actions">
+          <button class="next" type="button" id="nextButton" disabled>Next</button>
+        </div>
+      </div>
+
+      <div class="worksheet" id="worksheetArea">
+        <p class="worksheet-intro">
+          Write your answers in the boxes. Use factor trees, prime factors, HCF and LCM methods from section 1.1.
+        </p>
+        <div class="math-toolbar" aria-label="Math input tools">
+          <span class="math-toolbar-label">Insert:</span>
+          <button class="math-key" type="button" data-insert="²">x²</button>
+          <button class="math-key" type="button" data-insert="³">x³</button>
+          <button class="math-key" type="button" data-insert="⁴">x⁴</button>
+          <button class="math-key" type="button" data-insert="⁵">x⁵</button>
+          <button class="math-key" type="button" data-insert="×">×</button>
+          <button class="math-key" type="button" data-insert="÷">÷</button>
+          <button class="math-key" type="button" data-insert="−">−</button>
+          <button class="math-key" type="button" data-insert="√">√</button>
+          <button class="math-key" type="button" data-insert="∛">∛</button>
+        </div>
+        <div class="task-list" id="taskList"></div>
+        <div class="worksheet-actions">
+          <button class="reset" type="button" id="clearWorksheetButton">Clear answers</button>
+          <button class="next" type="button" id="showAnswersButton">Show sample answers</button>
+        </div>
+      </div>
+
+      <div class="result" id="resultArea">
+        <div class="result-score" id="finalScore"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <button class="next" type="button" id="tryAgainButton">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const gettingStartedQuestions = [
+      {
+        text: "Find all the prime numbers less than 20.",
+        hint: "Choose the complete list.",
+        answers: ["2, 3, 5, 7, 11, 13, 17, 19", "1, 2, 3, 5, 7, 11, 13, 17", "2, 4, 6, 8, 10, 12, 14, 16, 18", "3, 5, 7, 9, 11, 13, 15, 17, 19"],
+        correct: 0
+      },
+      {
+        text: "Which two prime numbers are between 20 and 30?",
+        hint: "Look for numbers with exactly two factors.",
+        answers: ["21 and 29", "23 and 29", "23 and 27", "25 and 29"],
+        correct: 1
+      },
+      {
+        text: "Find all the factors of 18.",
+        hint: "A factor divides 18 exactly.",
+        answers: ["1, 2, 3, 6, 9, 18", "2, 3, 6, 9, 18", "1, 3, 6, 18", "1, 2, 4, 6, 9, 18"],
+        correct: 0
+      },
+      {
+        text: "Find all the 2-digit multiples of 18.",
+        hint: "Only include multiples from 10 to 99.",
+        answers: ["18, 36, 54, 72, 90", "18, 36, 54, 72, 90, 108", "36, 54, 72, 90", "12, 18, 36, 54, 72"],
+        correct: 0
+      },
+      {
+        text: "Find the highest common factor of 18 and 12.",
+        hint: "HCF means the greatest factor shared by both numbers.",
+        answers: ["3", "6", "12", "36"],
+        correct: 1
+      },
+      {
+        text: "Find the lowest common multiple of 18 and 12.",
+        hint: "LCM means the smallest number in both times tables.",
+        answers: ["6", "18", "24", "36"],
+        correct: 3
+      },
+      {
+        text: "Work out: -6 + 3",
+        hint: "Use a number line if it helps.",
+        answers: ["-9", "-3", "3", "9"],
+        correct: 1
+      },
+      {
+        text: "Work out: -6 - 3",
+        hint: "Subtracting 3 moves further left.",
+        answers: ["-9", "-3", "3", "9"],
+        correct: 0
+      },
+      {
+        text: "Work out: -6 x 3",
+        hint: "A negative times a positive is negative.",
+        answers: ["-18", "-9", "9", "18"],
+        correct: 0
+      },
+      {
+        text: "Work out: -6 ÷ 3",
+        hint: "A negative divided by a positive is negative.",
+        answers: ["-18", "-3", "-2", "2"],
+        correct: 2
+      },
+      {
+        text: "Work out: 8 + -10",
+        hint: "Adding a negative is like subtracting.",
+        answers: ["-18", "-2", "2", "18"],
+        correct: 1
+      },
+      {
+        text: "Work out: -5 - -9",
+        hint: "Subtracting a negative is like adding.",
+        answers: ["-14", "-4", "4", "14"],
+        correct: 2
+      },
+      {
+        text: "Is 49 a square number, a cube number, or both?",
+        hint: "Think about 7 x 7.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 0
+      },
+      {
+        text: "Is 27 a square number, a cube number, or both?",
+        hint: "Think about 3 x 3 x 3.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 1
+      },
+      {
+        text: "Is 1000 a square number, a cube number, or both?",
+        hint: "Think about 10 x 10 x 10.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 1
+      },
+      {
+        text: "Is 64 a square number, a cube number, or both?",
+        hint: "64 = 8 x 8 and also 4 x 4 x 4.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 2
+      },
+      {
+        text: "Is 121 a square number, a cube number, or both?",
+        hint: "Think about 11 x 11.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 0
+      },
+      {
+        text: "Is 225 a square number, a cube number, or both?",
+        hint: "Think about 15 x 15.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 0
+      },
+      {
+        text: "Find: √100",
+        hint: "Which number multiplied by itself gives 100?",
+        answers: ["5", "10", "20", "50"],
+        correct: 1
+      },
+      {
+        text: "Find: ∛125",
+        hint: "Which number cubed gives 125?",
+        answers: ["3", "5", "15", "25"],
+        correct: 1
+      },
+      {
+        text: "Find: √(15² - 12²)",
+        hint: "Work inside the brackets first.",
+        answers: ["3", "6", "9", "27"],
+        correct: 2
+      }
+    ];
+
+    const practice11Tasks = [
+      {
+        text: "Write 84 as a product of prime factors.",
+        hint: "Use a factor tree or divide by prime numbers.",
+        answer: "2² x 3 x 7",
+        tree: {
+          root: "84",
+          rows: [["", ""], ["", "", "", ""]]
+        }
+      },
+      {
+        text: "Write 96 as a product of prime factors.",
+        hint: "You can start with 12 x 8.",
+        answer: "2⁵ x 3",
+        tree: {
+          root: "96",
+          rows: [["12", "8"], ["", "", "", ""]]
+        }
+      },
+      {
+        text: "Write 150 as a product of prime factors.",
+        hint: "Start with 15 x 10 if it helps.",
+        answer: "2 x 3 x 5²",
+        tree: {
+          root: "150",
+          rows: [["15", "10"], ["", "", "", ""]]
+        }
+      },
+      {
+        text: "Write 275 as a product of prime factors.",
+        hint: "275 is divisible by 5.",
+        answer: "5² x 11",
+        tree: {
+          root: "275",
+          rows: [["5", "55"], ["", ""]]
+        }
+      },
+      {
+        text: "Work out: 3² x 5 x 7",
+        hint: "Calculate the index first.",
+        answer: "315"
+      },
+      {
+        text: "Work out: 2⁴ x 3²",
+        hint: "2⁴ = 16 and 3² = 9.",
+        answer: "144"
+      },
+      {
+        text: "Find the HCF of 36 and 60.",
+        hint: "Find the greatest factor shared by both numbers.",
+        answer: "12"
+      },
+      {
+        text: "Find the LCM of 36 and 60.",
+        hint: "Find the smallest common multiple.",
+        answer: "180"
+      },
+      {
+        text: "72 = 2³ x 3² and 90 = 2 x 3² x 5. Find the HCF of 72 and 90.",
+        hint: "Use the smaller power of each shared prime factor.",
+        answer: "18"
+      },
+      {
+        text: "72 = 2³ x 3² and 90 = 2 x 3² x 5. Find the LCM of 72 and 90.",
+        hint: "Use the larger power of every prime factor that appears.",
+        answer: "360"
+      },
+      {
+        text: "Find the HCF of 45 and 75.",
+        hint: "45 = 3² x 5 and 75 = 3 x 5².",
+        answer: "15"
+      },
+      {
+        text: "Find the LCM of 45 and 75.",
+        hint: "Use the larger powers of 3 and 5.",
+        answer: "225"
+      },
+      {
+        text: "35 = 5 x 7. Use this fact to write 140 as a product of prime factors.",
+        hint: "140 = 35 x 4.",
+        answer: "2² x 5 x 7"
+      },
+      {
+        text: "Which of these numbers is not prime: 31, 43, 51, 59?",
+        hint: "Check whether each number has more than two factors.",
+        answer: "51"
+      },
+      {
+        text: "Two prime numbers are 41 and 53. Find their HCF.",
+        hint: "Different prime numbers share only one factor.",
+        answer: "1"
+      },
+      {
+        text: "Two prime numbers are 41 and 53. Find their LCM.",
+        hint: "Multiply the two prime numbers.",
+        answer: "2173"
+      },
+      {
+        text: "Write 198 as a product of prime factors.",
+        hint: "198 = 2 x 99.",
+        answer: "2 x 3² x 11"
+      },
+      {
+        text: "Which number has prime factorisation 2² x 3 x 13?",
+        hint: "Multiply the prime factors together.",
+        answer: "156"
+      },
+      {
+        text: "Find the HCF of 84 and 126.",
+        hint: "84 = 2² x 3 x 7 and 126 = 2 x 3² x 7.",
+        answer: "42"
+      },
+      {
+        text: "Write one sentence explaining why every factor tree for 120 has the same prime factors at the end.",
+        hint: "Think about prime factorisation.",
+        answer: "Prime factorisation is unique, so the final prime factors are the same."
+      }
+    ];
+
+    const quizSets = {
+      start: {
+        title: "Getting Started Quiz",
+        questions: gettingStartedQuestions,
+        result: {
+          high: "You are ready to move into factors, multiples and primes.",
+          mid: "Review the questions you missed, then try the first section.",
+          low: "Practise prime numbers, factors, multiples and negative numbers before the lesson."
+        }
+      },
+      practice11: {
+        title: "1.1 Practice Worksheet",
+        type: "worksheet",
+        tasks: practice11Tasks
+      }
+    };
+
+    const quizArea = document.getElementById("quizArea");
+    const resultArea = document.getElementById("resultArea");
+    const questionNumber = document.getElementById("questionNumber");
+    const questionText = document.getElementById("questionText");
+    const questionHint = document.getElementById("questionHint");
+    const answers = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextButton");
+    const resetButton = document.getElementById("resetButton");
+    const tryAgainButton = document.getElementById("tryAgainButton");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const liveScore = document.getElementById("liveScore");
+    const finalScore = document.getElementById("finalScore");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+    const quizTitle = document.getElementById("quizTitle");
+    const quizTabs = Array.from(document.querySelectorAll(".quiz-tab"));
+    const worksheetArea = document.getElementById("worksheetArea");
+    const taskList = document.getElementById("taskList");
+    const clearWorksheetButton = document.getElementById("clearWorksheetButton");
+    const showAnswersButton = document.getElementById("showAnswersButton");
+    const mathToolbar = document.querySelector(".math-toolbar");
+    const mathKeys = Array.from(document.querySelectorAll(".math-key"));
+
+    let activeQuizKey = "start";
+    let questions = quizSets[activeQuizKey].questions;
+    let current = 0;
+    let score = 0;
+    let answered = false;
+    let activeMathInput = null;
+
+    function rememberMathInput(event) {
+      if (event.target.matches(".task-input, .input-node")) {
+        activeMathInput = event.target;
+        showMathToolbar(activeMathInput);
+      }
+    }
+
+    function showMathToolbar(input) {
+      if (!input || !mathToolbar) return;
+
+      const tree = input.closest(".factor-tree");
+      const anchor = tree || input;
+
+      anchor.insertAdjacentElement("afterend", mathToolbar);
+      mathToolbar.classList.add("visible");
+    }
+
+    function insertMathSymbol(symbol) {
+      const input = activeMathInput && document.body.contains(activeMathInput)
+        ? activeMathInput
+        : document.querySelector(".worksheet.show .task-input, .worksheet.show .input-node");
+
+      if (!input) return;
+
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const before = input.value.slice(0, start);
+      const after = input.value.slice(end);
+
+      input.value = `${before}${symbol}${after}`;
+      input.focus();
+      input.setSelectionRange(start + symbol.length, start + symbol.length);
+      activeMathInput = input;
+      showMathToolbar(input);
+    }
+
+    function renderQuestion() {
+      const question = questions[current];
+      answered = false;
+
+      quizTitle.textContent = quizSets[activeQuizKey].title;
+      quizArea.style.display = "block";
+      worksheetArea.classList.remove("show", "show-answers");
+      mathToolbar.classList.remove("visible");
+      resultArea.classList.remove("show");
+      questionNumber.textContent = current + 1;
+      questionText.textContent = question.text;
+      questionHint.textContent = question.hint;
+      progressText.textContent = `Question ${current + 1} of ${questions.length}`;
+      progressFill.style.width = `${(current / questions.length) * 100}%`;
+      liveScore.textContent = `${score} / ${current}`;
+      feedback.textContent = "";
+      feedback.classList.remove("show");
+      nextButton.disabled = true;
+      nextButton.textContent = current === questions.length - 1 ? "Finish" : "Next";
+      resetButton.textContent = "Start again";
+
+      answers.innerHTML = "";
+      question.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = answer;
+        button.addEventListener("click", () => chooseAnswer(index, button));
+        answers.appendChild(button);
+      });
+    }
+
+    function createFactorTree(task, taskIndex) {
+      const tree = document.createElement("div");
+      tree.className = "factor-tree";
+
+      const title = document.createElement("p");
+      title.className = "tree-label";
+      title.textContent = "Complete the factor tree";
+
+      const rootLevel = document.createElement("div");
+      rootLevel.className = "tree-level";
+
+      const root = document.createElement("div");
+      root.className = "tree-node root";
+      root.textContent = task.tree.root;
+      rootLevel.appendChild(root);
+
+      tree.append(title, rootLevel);
+
+      task.tree.rows.forEach((row, rowIndex) => {
+        const level = document.createElement("div");
+        level.className = "tree-level branch";
+
+        row.forEach((value, nodeIndex) => {
+          if (nodeIndex > 0) {
+            const symbol = document.createElement("span");
+            symbol.className = "tree-symbol";
+            symbol.textContent = "x";
+            level.appendChild(symbol);
+          }
+
+          if (value) {
+            const fixedNode = document.createElement("div");
+            fixedNode.className = "tree-node";
+            fixedNode.textContent = value;
+            level.appendChild(fixedNode);
+            return;
+          }
+
+          const input = document.createElement("input");
+          input.className = "tree-node input-node";
+          input.type = "text";
+          input.inputMode = "text";
+          input.autocomplete = "off";
+          input.ariaLabel = `Task ${taskIndex + 1}, factor tree row ${rowIndex + 1}, box ${nodeIndex + 1}`;
+          level.appendChild(input);
+        });
+
+        tree.appendChild(level);
+      });
+
+      return tree;
+    }
+
+    function renderWorksheet() {
+      const tasks = quizSets[activeQuizKey].tasks;
+
+      quizTitle.textContent = quizSets[activeQuizKey].title;
+      quizArea.style.display = "none";
+      resultArea.classList.remove("show");
+      worksheetArea.classList.add("show");
+      worksheetArea.classList.remove("show-answers");
+      mathToolbar.classList.remove("visible");
+      resetButton.textContent = "Clear answers";
+      showAnswersButton.textContent = "Show sample answers";
+      progressText.textContent = `${tasks.length} written tasks`;
+      progressFill.style.width = "100%";
+      liveScore.textContent = "Worksheet";
+
+      worksheetArea.insertBefore(mathToolbar, taskList);
+      taskList.innerHTML = "";
+      tasks.forEach((task, index) => {
+        const card = document.createElement("div");
+        card.className = "task-card";
+
+        const number = document.createElement("div");
+        number.className = "task-number";
+        number.textContent = index + 1;
+
+        const body = document.createElement("div");
+        const label = document.createElement("label");
+        const inputId = `task-${index + 1}`;
+        label.setAttribute("for", inputId);
+        label.textContent = task.text;
+
+        const hint = document.createElement("small");
+        hint.textContent = task.hint;
+
+        const input = document.createElement("input");
+        input.className = "task-input";
+        input.id = inputId;
+        input.type = "text";
+        input.autocomplete = "off";
+        input.placeholder = "Type your answer";
+
+        const sample = document.createElement("div");
+        sample.className = "sample-answer";
+        sample.textContent = `Sample answer: ${task.answer}`;
+
+        body.append(label, hint);
+
+        if (task.tree) {
+          body.appendChild(createFactorTree(task, index));
+        }
+
+        body.append(input, sample);
+        card.append(number, body);
+        taskList.appendChild(card);
+      });
+    }
+
+    function renderActiveMode() {
+      if (quizSets[activeQuizKey].type === "worksheet") {
+        renderWorksheet();
+        return;
+      }
+
+      questions = quizSets[activeQuizKey].questions;
+      renderQuestion();
+    }
+
+    function chooseAnswer(index, button) {
+      if (answered) return;
+
+      const question = questions[current];
+      const buttons = Array.from(document.querySelectorAll(".answer"));
+      answered = true;
+
+      buttons.forEach((item) => {
+        item.disabled = true;
+      });
+
+      buttons[question.correct].classList.add("correct");
+
+      if (index === question.correct) {
+        score += 1;
+        feedback.textContent = "Correct.";
+      } else {
+        button.classList.add("wrong");
+        feedback.textContent = `Not quite. Correct answer: ${question.answers[question.correct]}`;
+      }
+
+      feedback.classList.add("show");
+      liveScore.textContent = `${score} / ${current + 1}`;
+      nextButton.disabled = false;
+    }
+
+    function showResult() {
+      const percent = Math.round((score / questions.length) * 100);
+      const resultCopy = quizSets[activeQuizKey].result;
+      quizArea.style.display = "none";
+      resultArea.classList.add("show");
+      progressText.textContent = "Quiz complete";
+      progressFill.style.width = "100%";
+      liveScore.textContent = `${score} / ${questions.length}`;
+      finalScore.textContent = `${percent}%`;
+
+      if (percent >= 85) {
+        resultTitle.textContent = "Excellent start";
+        resultText.textContent = resultCopy.high;
+      } else if (percent >= 60) {
+        resultTitle.textContent = "Good progress";
+        resultText.textContent = resultCopy.mid;
+      } else {
+        resultTitle.textContent = "Warm-up needed";
+        resultText.textContent = resultCopy.low;
+      }
+    }
+
+    function goNext() {
+      if (current === questions.length - 1) {
+        showResult();
+        return;
+      }
+
+      current += 1;
+      renderQuestion();
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      worksheetArea.classList.remove("show", "show-answers");
+      resultArea.classList.remove("show");
+      renderActiveMode();
+    }
+
+    function chooseQuiz(key) {
+      activeQuizKey = key;
+      questions = quizSets[activeQuizKey].questions;
+
+      quizTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.quiz === key);
+      });
+
+      restart();
+    }
+
+    nextButton.addEventListener("click", goNext);
+    resetButton.addEventListener("click", restart);
+    tryAgainButton.addEventListener("click", restart);
+    worksheetArea.addEventListener("focusin", rememberMathInput);
+    worksheetArea.addEventListener("click", rememberMathInput);
+    clearWorksheetButton.addEventListener("click", () => {
+      document.querySelectorAll(".task-input, .input-node").forEach((input) => {
+        input.value = "";
+      });
+      worksheetArea.classList.remove("show-answers");
+    });
+    mathKeys.forEach((button) => {
+      button.addEventListener("click", () => insertMathSymbol(button.dataset.insert));
+    });
+    showAnswersButton.addEventListener("click", () => {
+      worksheetArea.classList.toggle("show-answers");
+      showAnswersButton.textContent = worksheetArea.classList.contains("show-answers") ? "Hide sample answers" : "Show sample answers";
+    });
+    quizTabs.forEach((tab) => {
+      tab.addEventListener("click", () => chooseQuiz(tab.dataset.quiz));
+    });
+
+    renderActiveMode();
+  </script>
+</body>
+</html>
